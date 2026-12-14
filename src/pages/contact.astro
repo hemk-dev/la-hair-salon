@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const map = 'https://www.openstreetmap.org/search?query=' + encodeURIComponent('5518 s Archer ave Chicago IL');
+---
+<Base
+  title="Visit LA Hair Salon on Archer Avenue"
+  description="LA Hair Salon is at 5518 s Archer ave, Chicago, IL. Book on WhatsApp at 708-979-4922, or call 773-498-2084."
+  path="/contact/"
+>
+  <section class="page-hero">
+    <div class="container stack">
+      <h1>Visit the salon</h1>
+      <p class="lead">Book on WhatsApp at 708-979-4922. The Facebook page also lists the mobile 773-498-2084.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split">
+      <div class="stack">
+        <h2>Address and numbers</h2>
+        <address class="stack">
+          <p>{site.addressLine}</p>
+          <p><a href={site.whatsapp}>WhatsApp {site.bookingDisplay}</a></p>
+          <p><a href={`tel:${site.phoneE164}`}>{site.phoneDisplay}</a></p>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        </address>
+        <p><a class="link" href={map} rel="noopener noreferrer" target="_blank">Get directions<span class="link__arrow" aria-hidden="true">→</span></a></p>
+        <p>Weekly hours are not listed on the Facebook About page. Saturday appointments appear in the salon’s posts. Ask for the day and time when you write.</p>
+        <p>A services graphic prints the zip as 60638. The About page prints 60632. This page uses the About address.</p>
+      </div>
+      <div class="stack">
+        <h2>Write to the salon</h2>
+        <p>This site does not send messages on its own. Email opens in your mail app, addressed to the salon.</p>
+        <p><a class="btn btn--primary btn--lg" href={`mailto:${site.email}?subject=Appointment%20at%20LA%20Hair%20Salon`}>Email the salon</a></p>
+        <p><a class="link" href={site.facebook}>Facebook page<span class="link__arrow" aria-hidden="true">→</span></a></p>
+        <p><a class="link" href={site.instagram}>Instagram @alvernagahairsalon<span class="link__arrow" aria-hidden="true">→</span></a></p>
+        <p><a class="link" href={site.tiktok}>TikTok @alvarengahairsalon1<span class="link__arrow" aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+</Base>

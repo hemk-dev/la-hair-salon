@@ -1,0 +1,151 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/motion.css';
+import '../styles/site.css';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  moment?: boolean;
+  depth?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description, path, moment = false, depth = false, jsonLd } = Astro.props;
+const canonical = new URL(path, site.url).href;
+const schema = jsonLd ?? {
+  '@context': 'https://schema.org',
+  '@type': 'HairSalon',
+  name: site.legalName,
+  url: site.url,
+  image: `${site.url}/og.jpg`,
+  telephone: site.phoneE164,
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.street,
+    addressLocality: site.city,
+    addressRegion: site.region,
+    postalCode: site.postal,
+    addressCountry: site.country,
+  },
+  sameAs: [site.facebook, site.instagram, site.tiktok],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#f6f1e8" />
+    <meta name="site-kind" content="place" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${site.url}/og.jpg`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/images/logo-180.png" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/eb-garamond-latin-wght-normal.woff2" crossorigin />
+    {moment && <link rel="stylesheet" href="/css/scrollcraft.css" />}
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      setTimeout(function () {
+        var d = document.documentElement;
+        if (!d.classList.contains('ls-ready') && !d.classList.contains('sc-ready')) d.classList.remove('js');
+      }, 3000);
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="/" aria-label="LA Hair Salon, home">
+          <img src="/images/logo-180.png" width="40" height="40" alt="" />
+          <span>LA Hair Salon</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="/services/" aria-current={path === '/services/' ? 'page' : undefined}>Services</a></li>
+            <li><a class="nav__link" href="/work/" aria-current={path === '/work/' ? 'page' : undefined}>Work</a></li>
+            <li><a class="nav__link" href="/contact/" aria-current={path === '/contact/' ? 'page' : undefined}>Visit</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn--primary header-cta" href={site.whatsapp}>Book on WhatsApp</a>
+        <button class="menu-button" type="button" data-menu-open aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+    </header>
+
+    <dialog class="menu-sheet" id="menu" aria-label="Menu">
+      <div class="menu-sheet__inner">
+        <div class="menu-sheet__top">
+          <span class="brand">LA Hair Salon</span>
+          <button class="menu-button" type="button" data-menu-close>Close</button>
+        </div>
+        <ul class="menu-sheet__list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/work/">Work</a></li>
+          <li><a href="/contact/">Visit</a></li>
+        </ul>
+        <a class="btn btn--primary btn--lg" href={site.whatsapp}>Book on WhatsApp</a>
+      </div>
+    </dialog>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div class="stack">
+            <p class="brand">LA Hair Salon by Lucy Alvarenga</p>
+            <p class="muted">{site.addressLine}</p>
+          </div>
+          <nav aria-label="Footer">
+            <h2>Pages</h2>
+            <ul>
+              <li><a href="/services/">Services</a></li>
+              <li><a href="/work/">Work</a></li>
+              <li><a href="/contact/">Visit</a></li>
+              <li><a href="/privacy/">Privacy</a></li>
+            </ul>
+          </nav>
+          <div>
+            <h2>Book</h2>
+            <ul>
+              <li><a href={site.whatsapp}>WhatsApp {site.bookingDisplay}</a></li>
+              <li><a href={`tel:${site.phoneE164}`}>{site.phoneDisplay}</a></li>
+              <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="legal">
+          <span>© 2026 LA Hair Salon</span>
+          <a href="/privacy/">Privacy</a>
+          <span>Photographs from the salon’s Facebook page</span>
+        </div>
+      </div>
+    </footer>
+
+    <nav class="action-bar" aria-label="Quick actions">
+      <a class="btn btn--primary" href={site.whatsapp}>Book on WhatsApp</a>
+      <a class="btn btn--secondary" href={`tel:${site.phoneE164}`}>Call us</a>
+    </nav>
+
+    {moment && <script src="/js/scrollcraft.min.js" defer is:inline></script>}
+    <script src="/js/site.js" defer is:inline></script>
+    {depth && <script src="/js/depth.js" defer is:inline></script>}
+  </body>
+</html>

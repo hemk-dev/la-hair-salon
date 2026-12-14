@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Privacy: LA Hair Salon" description="This site does not collect form data. Contact the salon by WhatsApp, phone, or email." path="/privacy/">
+  <section class="page-hero">
+    <div class="container stack">
+      <h1>Privacy</h1>
+      <p>This website does not run a booking form and does not store messages. If you write on WhatsApp, call, or send email, that message goes to the salon, not to this site.</p>
+      <p>The salon email is <a href={`mailto:${site.email}`}>{site.email}</a>. The photographs on these pages come from the salon’s Facebook page.</p>
+      <p>No analytics script is included. Hosting logs, if any, depend on where the site is published.</p>
+    </div>
+  </section>
+</Base>

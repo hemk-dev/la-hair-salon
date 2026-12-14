@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { work } from '../data/site';
+---
+<Base
+  title="Hair colour and cuts: LA Hair Salon"
+  description="Photographs of hair work from LA Hair Salon in Chicago, taken from the salon’s Facebook page."
+  path="/work/"
+>
+  <section class="page-hero">
+    <div class="container stack">
+      <h1>From the chair</h1>
+      <p class="lead">These photographs are the salon’s own, from its Facebook page. They show colour, waves, curls, and cuts done in the room.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container work-grid">
+      {work.map((item) => (
+        <img src={item.image === 'hero' ? '/images/hero-1600.webp' : `/images/${item.image}-700.webp`} width={item.image === 'hero' ? 1600 : 700} height={item.image === 'hero' ? 2133 : 933} alt={item.alt} loading="lazy" decoding="async" />
+      ))}
+    </div>
+  </section>
+</Base>
